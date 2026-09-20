@@ -1,0 +1,3 @@
+server_name=prod-01
+allowed_ips=10.0.0.1,10.0.0.2
+debug_mode=false

@@ -1,0 +1,6 @@
+pyyaml
+watchdog
+plyer
+
+# для тестов
+pytest

@@ -1,0 +1,21 @@
+# Пример unit-файла systemd для Linux (не используется на Windows, но
+# показывает, как этот же проект автозапускался бы на сервере).
+#
+# Установка:
+#   sudo cp fim.service.example /etc/systemd/system/fim.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now fim.service
+
+[Unit]
+Description=File Integrity Monitor
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/file-integrity-monitor
+ExecStart=/opt/file-integrity-monitor/venv/bin/python main.py watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

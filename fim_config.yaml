@@ -1,0 +1,25 @@
+# Пример конфигурации. Пути ниже указывают на demo_target/ внутри проекта —
+# можно сразу попробовать команды, не настраивая ничего заранее.
+# Для реального использования замени на свои критичные пути, например:
+#   - path: "C:/Windows/System32/drivers/etc/hosts"
+#   - path: "C:/inetpub/wwwroot/config"
+
+watch_paths:
+  - path: "demo_target"
+    recursive: true
+    backup_content: true
+
+exclude_patterns:
+  - "*.tmp"
+  - "*.log"
+  - "__pycache__"
+
+scan_interval_seconds: 300
+hash_algorithm: sha256
+quick_check_first: true
+notifications_enabled: true
+
+db_path: "data/baseline.db"
+log_path: "data/fim.log"
+backup_dir: "data/backups"
+secret_path: "data/.fim_secret"
